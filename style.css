@@ -1,0 +1,201 @@
+/* --- FONT DECLARATIONS --- */
+@font-face {
+    font-family: 'Satoshi';
+    src: url('fonts/Satoshi-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('fonts/Satoshi-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('fonts/Satoshi-Regular.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Satoshi', sans-serif;
+    background-color: #ffffff;
+    padding: 60px 0;
+    overflow-x: hidden;
+}
+
+/* Header Section */
+.header-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    padding: 40PX 20px;
+}
+
+.header-content h1 {
+    font-weight: 700; /* Satoshi Bold */
+    font-size: 2.5rem;
+    color: #000;
+    margin-bottom: 16px;
+}
+
+.header-content p {
+    font-weight: 500; /* Satoshi Medium */
+    font-size: .9rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Marquee Container */
+.marquee-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0px 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* The Track that moves */
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 60s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Column Wrapper */
+.marquee-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 400px;
+    flex-shrink: 0;
+    margin-right: 24px; 
+}
+
+/* --- TALL CARD STYLING --- */
+.card-tall {
+    background-color: #F4F4F4;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 400px;
+}
+
+/* Vertically center the comment text in Tall Card */
+.card-tall .card-body {
+    display: flex;
+    align-items: center; 
+}
+
+/* --- SHORT CARD STYLING --- */
+.card-short {
+    background-color: #F4F4F4;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    padding: 24px;
+    height: 188px;
+    
+    /* Absolute centering for content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.card-short .card-header {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+}
+
+.card-short .card-footer {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    margin: 0;
+}
+
+/* --- SHARED CONTENT STYLING --- */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px; 
+}
+
+.card-tall .card-header {
+    margin-bottom: 20px;
+}
+
+/* --- IMAGE STYLING --- */
+.logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover; 
+    background-color: #e0e0e0;
+}
+
+.company-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.company-name {
+    font-weight: 700; /* Satoshi Bold */
+    font-size: 1.1rem;
+    color: #222;
+    margin-bottom: 2px;
+}
+
+.company-loc {
+    font-weight: 500; /* Satoshi Medium */
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.card-body {
+    font-weight: 300; /* Satoshi Medium */
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.stars {
+    color: #FFC107;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+/* Animation Keyframes */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
